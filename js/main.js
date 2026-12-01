@@ -90,6 +90,11 @@ function adventOpenCount(year, count) {
     return Math.min(now.getDate(), count);
 }
 
+/* Level not open yet, shown blurred */
+function levelLocked(level) {
+    return level >= playableCount();
+}
+
 /* Count of challenges that can be played now */
 function playableCount() {
     if (options.playable == undefined) {
@@ -319,15 +324,18 @@ function modalWaitShow(fadeIn) {
 
 /* Hide modal, keep board and history, enable buttons again */
 function modalHide() {
-    /* Closed calendar, open it if date has come, else modal stays */
-    if (playableCount() == 0) {
+    /* Locked day, open it if date has come */
+    if (levelLocked(globals.game.level)) {
         playableRefresh();
+        /* Closed calendar, modal stays */
         if (playableCount() == 0) {
             modalWaitShow(false); /* Back from About */
             return;
         }
-        elements.board.classList.remove("board-locked");
-        gameStart(0); /* First door opened */
+        /* Door opened, start it unblurred */
+        if (!levelLocked(globals.game.level)) {
+            gameStart(globals.game.level);
+        }
     }
 
     elements.modal.style.visibility = "hidden";
@@ -465,9 +473,13 @@ function gameStart(level, peek) {
     if (level >= options.challenges.length) {
         level = options.challenges.length - 1;
     }
-    /* Not open yet, go to last open one */
-    if (level >= playableCount() && playableCount() > 0) {
-        level = playableCount() - 1;
+    /* Not open yet, go to last open one, or next locked one if last is solved */
+    let lastLevel = playableCount() - 1;
+    if (options.reached >= playableCount()) {
+        lastLevel = playableCount();
+    }
+    if (level > lastLevel) {
+        level = lastLevel;
     }
 
     /* Started level counts as reached, like ?l= link */
@@ -490,6 +502,9 @@ function gameStart(level, peek) {
 
     /* Setup board */
     uiBoardSetup(globals.game.board);
+
+    /* Blur board if day is not open yet */
+    elements.board.classList.toggle("board-locked", levelLocked(level));
 }
 
 
@@ -513,10 +528,9 @@ function gameBoot() {
     /* Show window */
     elements.screen.style.visibility = "visible";
 
-    /* Closed calendar, show date and block play */
-    if (playableCount() == 0) {
+    /* Day not open yet, show date and block play */
+    if (levelLocked(globals.game.level)) {
         modalWaitShow(false);
-        elements.board.classList.add("board-locked"); /* Blur, not open yet */
     }
 }
 

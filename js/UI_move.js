@@ -151,6 +151,12 @@ function uiPaintBorder(Xcell, Ycell) {
 }
 
 function uiPointerDown(event) {
+    /* Locked day, tap on board shows wait text again */
+    if (levelLocked(globals.game.level) && !modalVisible() && !event.target.closest("button, .level-arrow")) {
+        modalWaitShow(false);
+        return false;
+    }
+
     /* Ignore clicks during solve animation or game over */
     if (uiInputBlocked()) {
         return false;

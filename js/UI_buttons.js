@@ -49,7 +49,7 @@ function uiLevelStep(event) {
         return false;
     }
 
-    if (arrow == null || arrow.classList.contains("level-arrow-off") || uiInputBlocked()) {
+    if (arrow == null || arrow.classList.contains("level-arrow-off") || globals.animating || modalVisible()) {
         return false;
     }
 
@@ -57,6 +57,11 @@ function uiLevelStep(event) {
     /* Peek, save stays until first move, back to saved level replays it */
     gameStart(globals.game.level + Number(arrow.dataset.step), true);
     gameRestore();
+
+    /* Locked day, show wait text */
+    if (levelLocked(globals.game.level)) {
+        modalWaitShow(false);
+    }
     return false;
 }
 

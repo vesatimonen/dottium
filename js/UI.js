@@ -58,9 +58,9 @@ function uiInfoRedraw(game) {
         uiLevelArrow(">", 1, uiLevelNextOpen(game.level)));
 }
 
-/* Next level open for >, solved before and date open */
+/* Next level open for >, solved before, date open or next locked day */
 function uiLevelNextOpen(level) {
-    return level + 1 < playableCount() && level + 1 <= options.reached;
+    return level + 1 < options.challenges.length && level + 1 <= playableCount() && level + 1 <= options.reached;
 }
 
 /* Level arrow, gray when no level that way */
@@ -606,9 +606,9 @@ function uiBoardSnap(baseLeft) {
     elements.board.style.top  = shiftTop + "px";
 }
 
-/* No input during solve animation or while modal shows */
+/* No input during solve animation, while modal shows or on locked day */
 function uiInputBlocked() {
-    return globals.animating || modalVisible();
+    return globals.animating || modalVisible() || levelLocked(globals.game.level);
 }
 
 /*****************************************************************************
@@ -625,6 +625,11 @@ function uiGridAnimationEnd(event) {
     globals.animating = false;
 
     gameStart(globals.game.level + 1); /* Start new level */
+
+    /* Next day not open yet, board is blurred, show wait text */
+    if (levelLocked(globals.game.level)) {
+        modalWaitShow(true);
+    }
     return false;
 }
 
@@ -661,12 +666,6 @@ function uiRedraw(hintsLater) {
         /* Last level, fade in game over modal, board stays */
         if (globals.game.level + 1 >= options.challenges.length) {
             modalShow(gameOverTextGet(), gameOverLineGet(), true); /* Fade in, a bit faster than level change */
-            return;
-        }
-
-        /* Last open advent door, wait for next day */
-        if (globals.game.level + 1 >= playableCount()) {
-            modalWaitShow(true);
             return;
         }
 

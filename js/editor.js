@@ -32,6 +32,11 @@ function modalVisible() {
     return elements.modal.style.visibility == "visible";
 }
 
+/* Editor has no advent days, never locked */
+function levelLocked(level) {
+    return false;
+}
+
 function modalShow(title, text) {
     elements.modalTitle.textContent = title;
     elements.modalText.textContent  = text;
