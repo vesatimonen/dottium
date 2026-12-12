@@ -502,7 +502,7 @@ function editorHintPlacesDraw(board) {
     const context    = elements.canvas.getContext("2d");
     const marginTop  = Math.round(globals.cellSize * globals.boardMargin);
     const marginLeft = Math.round(globals.cellSize * globals.boardMarginLeft);
-    const fontYShift = 0.28 * globals.cellSize;
+    const fontYShift = 0.30 * globals.cellSize;
 
     uiHintStyleSet(context);
     context.fillStyle = HINT_DONE_COLOR;
