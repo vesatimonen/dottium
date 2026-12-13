@@ -267,7 +267,7 @@ function parseOptions() {
         switch (languageOption) {
             case "DE":
                 options.language = languageOption;
-                elements.instructions.innerHTML = "Setze Punkte so in das Gitter, dass jede Zeile, jede Spalte und jedes Gebiet genau die dafür angegebene Anzahl Punkte enthält. Ohne Zahl sind beliebig viele Punkte erlaubt, auch keine. Es gibt nur eine Lösung.";
+                elements.instructions.innerHTML = "Setze Punkte so in das Gitter, dass jede Zeile, jede Spalte und jedes Gebiet genau so viele Punkte enthält, wie die zugehörige Zahl angibt. Ohne Zahl sind beliebig viele Punkte erlaubt, auch keine. Es gibt nur eine Lösung.";
                 options.gameOverText            = "🏆 Alles gelöst! 🏆";
                 options.gameOverLine            = "Du hast alle {count} Rätsel gelöst.";
                 options.solvedText              = "⭐ Gelöst! ⭐";
@@ -277,7 +277,7 @@ function parseOptions() {
                 break;
             case "FR":
                 options.language = languageOption;
-                elements.instructions.innerHTML = "Placez des points dans la grille de sorte que chaque ligne, chaque colonne et chaque région contienne exactement le nombre de points indiqué. Sans nombre, il peut y avoir autant de points que l'on veut, ou aucun. Il n'y a qu'une seule solution.";
+                elements.instructions.innerHTML = "Placez des points dans la grille de sorte que chaque ligne, chaque colonne et chaque région contienne exactement autant de points que son nombre l'indique. Sans nombre, la quantité de points est libre, zéro compris. Il n'y a qu'une seule solution.";
                 options.gameOverText            = "🏆 Tout est résolu ! 🏆";
                 options.gameOverLine            = "Vous avez résolu les {count} énigmes.";
                 options.solvedText              = "⭐ Résolu ! ⭐";
@@ -287,7 +287,7 @@ function parseOptions() {
                 break;
             case "ES":
                 options.language = languageOption;
-                elements.instructions.innerHTML = "Coloca puntos en la cuadrícula de modo que cada fila, columna y región contenga exactamente el número de puntos indicado. Si no hay número, puede haber cualquier cantidad de puntos, o ninguno. Solo hay una solución.";
+                elements.instructions.innerHTML = "Coloca puntos en la cuadrícula de modo que cada fila, columna y región contenga exactamente tantos puntos como indica su número. Si no hay número, puede haber cualquier cantidad de puntos, incluso ninguno. Solo hay una solución.";
                 options.gameOverText            = "🏆 ¡Todo resuelto! 🏆";
                 options.gameOverLine            = "Has resuelto los {count} puzles.";
                 options.solvedText              = "⭐ ¡Resuelto! ⭐";
@@ -297,7 +297,7 @@ function parseOptions() {
                 break;
             case "IT":
                 options.language = languageOption;
-                elements.instructions.innerHTML = "Inserisci dei punti nella griglia in modo che ogni riga, colonna e regione contenga esattamente il numero di punti indicato. Se non c'è un numero, i punti possono essere quanti si vuole, o nessuno. C'è una sola soluzione.";
+                elements.instructions.innerHTML = "Inserisci dei punti nella griglia in modo che ogni riga, colonna e regione contenga esattamente tanti punti quanti ne indica il suo numero. Se non c'è un numero, puoi inserire quanti punti vuoi, anche nessuno. C'è una sola soluzione.";
                 options.gameOverText            = "🏆 Tutto risolto! 🏆";
                 options.gameOverLine            = "Hai risolto tutti i {count} puzzle.";
                 options.solvedText              = "⭐ Risolto! ⭐";
@@ -307,7 +307,7 @@ function parseOptions() {
                 break;
             case "SV":
                 options.language = languageOption;
-                elements.instructions.innerHTML = "Placera prickar i rutnätet så att varje rad, kolumn och område innehåller exakt det antal prickar som anges för den. Saknas siffra kan det finnas hur många prickar som helst, eller inga alls. Det finns bara en lösning.";
+                elements.instructions.innerHTML = "Placera prickar i rutnätet så att varje rad, kolumn och område innehåller exakt så många prickar som dess siffra anger. Saknas siffra kan det finnas hur många prickar som helst, eller inga alls. Det finns bara en lösning.";
                 options.gameOverText            = "🏆 Allt löst! 🏆";
                 options.gameOverLine            = "Du löste alla {count} pussel.";
                 options.solvedText              = "⭐ Löst! ⭐";
@@ -317,7 +317,7 @@ function parseOptions() {
                 break;
             case "FI":
                 options.language = languageOption;
-                elements.instructions.innerHTML = "Sijoita ruudukkoon pisteitä niin, että jokaisella rivillä, sarakkeella ja alueella on täsmälleen niin monta pistettä kuin sille on annettu. Jos numeroa ei ole, pisteitä voi olla kuinka monta tahansa tai ei yhtään. Ratkaisuja on vain yksi.";
+                elements.instructions.innerHTML = "Sijoita ruudukkoon pisteitä niin, että jokaisella rivillä, sarakkeella ja alueella on täsmälleen niin monta pistettä kuin sen numero kertoo. Jos numeroa ei ole, pisteitä voi olla kuinka monta tahansa tai ei yhtään. Ratkaisuja on vain yksi.";
                 options.gameOverText            = "🏆 Kaikki ratkaistu! 🏆";
                 options.gameOverLine            = "Ratkaisit kaikki {count} tehtävää.";
                 options.solvedText              = "⭐ Ratkaistu! ⭐";
