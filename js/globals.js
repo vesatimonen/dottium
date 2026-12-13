@@ -21,7 +21,7 @@ const options = {
     level:         0,
     debug:         false,                                              /* Debug set from ?s=debug */
     manual:        false,                                              /* Manual challenges from ?c= */
-    language:      "ENG",
+    language:      "EN",
     gameOverText:  "🏆 All solved! 🏆",                                /* Changed by language */
     gameOverLine:  "You solved all {count} puzzles.",                  /* Under game over, {count} = levels */
     solvedText:    "⭐ Solved! ⭐",                                    /* Manual puzzle, game over text */

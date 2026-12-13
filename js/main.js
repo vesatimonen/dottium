@@ -166,7 +166,7 @@ function waitTextGet() {
     const day = playableCount() + 1;
     let dayText = String(day);
 
-    if (options.language == "ENG") {
+    if (options.language == "EN") {
         dayText = dayOrdinal(day);
     }
     return options.waitText.replace("{day}", dayText);
@@ -263,20 +263,51 @@ function parseOptions() {
 
     const languageOption = url.searchParams.get("language");
     if (languageOption != null) {
+        /* ISO 639-1 codes, same rule texts as package PDF */
         switch (languageOption) {
-            case "FIN":
+            case "DE":
                 options.language = languageOption;
-                elements.instructions.innerHTML = "Aseta ruudukkoon täpliä niin, että jokaisen rivin, sarakkeen ja alueen täplien määrä vastaa sille annettua lukua. Jos lukua ei ole, täpliä voi olla kuinka monta tahansa tai ei yhtään. Ratkaisuja on vain yksi.";
-                options.gameOverText            = "🏆 Kaikki ratkaistu! 🏆";
-                options.gameOverLine            = "Ratkaisit kaikki {count} tehtävää.";
-                options.solvedText              = "⭐ Ratkaistu! ⭐";
-                options.waitText                = "Uusi tehtävä aukeaa\n{day}. joulukuuta!";
-                options.christmasText           = "🎄 Hyvää joulua! 🎄";
-                options.christmasLine           = "Kaikki {count} päivää ratkaistu.";
+                elements.instructions.innerHTML = "Setze Punkte so in das Gitter, dass jede Zeile, jede Spalte und jedes Gebiet genau die dafür angegebene Anzahl Punkte enthält. Ohne Zahl sind beliebig viele Punkte erlaubt, auch keine. Es gibt nur eine Lösung.";
+                options.gameOverText            = "🏆 Alles gelöst! 🏆";
+                options.gameOverLine            = "Du hast alle {count} Rätsel gelöst.";
+                options.solvedText              = "⭐ Gelöst! ⭐";
+                options.waitText                = "Ein neues Rätsel öffnet sich\nam {day}. Dezember!";
+                options.christmasText           = "🎄 Frohe Weihnachten! 🎄";
+                options.christmasLine           = "Alle {count} Tage gelöst.";
                 break;
-            case "SWE":
+            case "FR":
                 options.language = languageOption;
-                elements.instructions.innerHTML = "Placera prickar i rutnätet så att varje rad, kolumn och område innehåller exakt det antal prickar som anges för den. Saknas siffra kan det finnas hur många prickar som helst eller inga alls. Lösningen är unik.";
+                elements.instructions.innerHTML = "Placez des points dans la grille de sorte que chaque ligne, chaque colonne et chaque région contienne exactement le nombre de points indiqué. Sans nombre, il peut y avoir autant de points que l'on veut, ou aucun. Il n'y a qu'une seule solution.";
+                options.gameOverText            = "🏆 Tout est résolu ! 🏆";
+                options.gameOverLine            = "Vous avez résolu les {count} énigmes.";
+                options.solvedText              = "⭐ Résolu ! ⭐";
+                options.waitText                = "Un nouveau défi s'ouvre\nle {day} décembre !";
+                options.christmasText           = "🎄 Joyeux Noël ! 🎄";
+                options.christmasLine           = "Les {count} jours sont résolus.";
+                break;
+            case "ES":
+                options.language = languageOption;
+                elements.instructions.innerHTML = "Coloca puntos en la cuadrícula de modo que cada fila, columna y región contenga exactamente el número de puntos indicado. Si no hay número, puede haber cualquier cantidad de puntos, o ninguno. Solo hay una solución.";
+                options.gameOverText            = "🏆 ¡Todo resuelto! 🏆";
+                options.gameOverLine            = "Has resuelto los {count} puzles.";
+                options.solvedText              = "⭐ ¡Resuelto! ⭐";
+                options.waitText                = "¡Un nuevo reto se abre\nel {day} de diciembre!";
+                options.christmasText           = "🎄 ¡Feliz Navidad! 🎄";
+                options.christmasLine           = "Has resuelto los {count} días.";
+                break;
+            case "IT":
+                options.language = languageOption;
+                elements.instructions.innerHTML = "Inserisci dei punti nella griglia in modo che ogni riga, colonna e regione contenga esattamente il numero di punti indicato. Se non c'è un numero, i punti possono essere quanti si vuole, o nessuno. C'è una sola soluzione.";
+                options.gameOverText            = "🏆 Tutto risolto! 🏆";
+                options.gameOverLine            = "Hai risolto tutti i {count} puzzle.";
+                options.solvedText              = "⭐ Risolto! ⭐";
+                options.waitText                = "Una nuova sfida si apre\nil {day} dicembre!";
+                options.christmasText           = "🎄 Buon Natale! 🎄";
+                options.christmasLine           = "Tutti i {count} giorni risolti.";
+                break;
+            case "SV":
+                options.language = languageOption;
+                elements.instructions.innerHTML = "Placera prickar i rutnätet så att varje rad, kolumn och område innehåller exakt det antal prickar som anges för den. Saknas siffra kan det finnas hur många prickar som helst, eller inga alls. Det finns bara en lösning.";
                 options.gameOverText            = "🏆 Allt löst! 🏆";
                 options.gameOverLine            = "Du löste alla {count} pussel.";
                 options.solvedText              = "⭐ Löst! ⭐";
@@ -284,6 +315,20 @@ function parseOptions() {
                 options.christmasText           = "🎄 God jul! 🎄";
                 options.christmasLine           = "Alla {count} dagar lösta.";
                 break;
+            case "FI":
+                options.language = languageOption;
+                elements.instructions.innerHTML = "Sijoita ruudukkoon pisteitä niin, että jokaisella rivillä, sarakkeella ja alueella on täsmälleen niin monta pistettä kuin sille on annettu. Jos numeroa ei ole, pisteitä voi olla kuinka monta tahansa tai ei yhtään. Ratkaisuja on vain yksi.";
+                options.gameOverText            = "🏆 Kaikki ratkaistu! 🏆";
+                options.gameOverLine            = "Ratkaisit kaikki {count} tehtävää.";
+                options.solvedText              = "⭐ Ratkaistu! ⭐";
+                options.waitText                = "Uusi tehtävä aukeaa\n{day}. joulukuuta!";
+                options.christmasText           = "🎄 Hyvää joulua! 🎄";
+                options.christmasLine           = "Kaikki {count} päivää ratkaistu.";
+                break;
+        }
+        /* Page language for screen readers and translators */
+        if (options.language != "EN") {
+            document.documentElement.lang = options.language.toLowerCase();
         }
     }
 }
